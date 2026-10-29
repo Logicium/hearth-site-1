@@ -34,6 +34,22 @@ export interface HearthSiteConfig {
   testimonials: Array<{ quote: string; author: string; source?: string }>
   bookingUrl: string
   social: Array<{ label: string; href: string }>
+  /** Editable section headers (eyebrows / titles / notes / CTA labels) so
+   *  owners control every heading on the site, not just body copy. */
+  sections: {
+    nav: { home: string; rooms: string; book: string; gallery: string; ctaLabel: string }
+    hero: { ctaPrimary: string; ctaSecondary: string }
+    story: { eyebrow: string }
+    rooms: { eyebrow: string; title: string; rateFromLabel: string; ctaLabel: string }
+    amenities: { eyebrow: string; title: string }
+    gallery: { eyebrow: string }
+    reviews: { eyebrow: string; title: string }
+    roomsPage: { eyebrow: string; title: string; subtitle: string; amenitiesTitle: string }
+    bookPage: { eyebrow: string; title: string; subtitle: string; externalCtaLabel: string }
+    lodging: { eyebrow: string; title: string; intro: string }
+    galleryPage: { eyebrow: string; title: string }
+    contact: { title: string }
+  }
 }
 
 import { reactive } from 'vue'
@@ -44,7 +60,7 @@ export const siteConfig: HearthSiteConfig = reactive(({
   blurb: 'Eight rooms in a restored 1903 brick building, two blocks from Main Street.',
   theme: 'heritage',
   swatch: 'pine-light',
-  variant: 'essentials',
+  variant: 'portfolio',
   contact: {
     address: '212 Commercial St, Trinidad, CO 81082',
     phone: '(719) 555-0188',
@@ -69,6 +85,16 @@ export const siteConfig: HearthSiteConfig = reactive(({
       { src: '/photos/detail-01.jpg', alt: 'Original tilework' },
       { src: '/photos/courtyard-01.jpg', alt: 'Courtyard' },
       { src: '/photos/view-01.jpg', alt: 'View from a guest room' },
+      { src: '/photos/gallery-07.jpg', alt: 'Morning light in the King room' },
+      { src: '/photos/gallery-08.jpg', alt: 'Second-floor hallway' },
+      { src: '/photos/gallery-09.jpg', alt: 'The lounge fire' },
+      { src: '/photos/gallery-10.jpg', alt: 'The 1903 brick front' },
+      { src: '/photos/gallery-11.jpg', alt: 'Coffee at six' },
+      { src: '/photos/gallery-12.jpg', alt: 'Suite bath' },
+      { src: '/photos/gallery-13.jpg', alt: 'Two blocks to Main Street' },
+      { src: '/photos/gallery-14.jpg', alt: 'Linen, pressed' },
+      { src: '/photos/gallery-15.jpg', alt: 'Reading nook' },
+      { src: '/photos/gallery-16.jpg', alt: 'Fishers Peak at dusk' },
     ],
   },
   story: {
@@ -126,4 +152,32 @@ export const siteConfig: HearthSiteConfig = reactive(({
     { label: 'Instagram', href: 'https://instagram.com' },
     { label: 'Facebook', href: 'https://facebook.com' },
   ],
+  sections: {
+    nav: { home: 'Home', rooms: 'Rooms', book: 'Book', gallery: 'Gallery', ctaLabel: 'Book' },
+    hero: { ctaPrimary: 'Book a room', ctaSecondary: 'See rooms' },
+    story: { eyebrow: 'The inn' },
+    rooms: { eyebrow: 'Rooms', title: 'Eight rooms, every one different', rateFromLabel: 'From', ctaLabel: 'Reserve' },
+    amenities: { eyebrow: 'Stay', title: 'Everything you need' },
+    gallery: { eyebrow: 'A look around' },
+    reviews: { eyebrow: 'From past guests', title: 'What our guests say' },
+    roomsPage: {
+      eyebrow: 'Rooms',
+      title: 'Pick your room',
+      subtitle: 'Every room has a king or queen bed, fast Wi-Fi, blackout curtains, and a hot shower.',
+      amenitiesTitle: 'What is included',
+    },
+    bookPage: {
+      eyebrow: 'Reserve',
+      title: 'Book your stay',
+      subtitle: 'Use our booking partner for instant confirmation, or send us a note and we will reply the same day.',
+      externalCtaLabel: 'Open booking site',
+    },
+    lodging: {
+      eyebrow: 'Reserve',
+      title: 'Pick your dates',
+      intro: 'Choose your nights and party size \u2014 we\u2019ll show you what\u2019s available.',
+    },
+    galleryPage: { eyebrow: 'Gallery', title: 'The inn, room by room' },
+    contact: { title: 'Or just send us a note' },
+  },
 }))
